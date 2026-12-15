@@ -68,7 +68,7 @@
   var START_DATE = new Date(START_YEAR, START_MONTH, START_DAY, 0, 0, 0);
 
   var STORAGE_KEYS = {
-    hearts: 'bsz_heart_count_v1',
+    hearts: 'bsz_heart_count_v2',
     notes: 'bsz_couple_notes_v1',
     bucket: 'bsz_bucket_list_v1',
     gateUnlocked: 'bsz_site_unlocked_v1',
@@ -368,7 +368,7 @@
   var filteredMemories = MEMORIES.slice();
   var lightboxIndex = 0;
   var jarIndex = 0;
-  var heartCount = 2112;
+  var heartCount = 0;
   var activeHeartParticles = 0;
   var lastCounterCache = {};
 
@@ -1280,7 +1280,8 @@
     var countEl = $('heart-count');
     var fxLayer = $('heart-fx-layer');
 
-    var stored = loadStorage(STORAGE_KEYS.hearts, 2112);
+    try { localStorage.removeItem('bsz_heart_count_v1'); } catch (e) {}
+    var stored = loadStorage(STORAGE_KEYS.hearts, 0);
     if (typeof stored === 'number' && !isNaN(stored)) {
       heartCount = stored;
     }
